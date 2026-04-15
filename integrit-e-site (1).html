@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCG Inc. — Integrit-E Methodology | Systems Architecture & Strategic Clarity</title>
+<meta name="description" content="TCG Inc. builds deterministic systems that create security and deliver strategic clarity. Full-Stack Contract Engineer and System Architect specializing in the Integrit-E methodology.">
+<meta name="keywords" content="Full-Stack Contract Engineer, System Architect, Integrit-E, TCG Inc., Fractional CTO, AI Systems, Deterministic Architecture, Strategic Consulting">
+<meta property="og:title" content="TCG Inc. — Integrit-E Methodology">
+<meta property="og:description" content="I build systems that create security for myself and strategic clarity for others.">
+<meta name="author" content="Eric — Chief Resilience Officer, Tango Charlie Golf Inc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #020408;
+    --deep: #040c14;
+    --surface: #071220;
+    --panel: #0a1a2e;
+    --border: #0d2a45;
+    --glow-cyan: #00e5ff;
+    --glow-amber: #ffab00;
+    --glow-green: #00e676;
+    --glow-red: #ff1744;
+    --text-primary: #c8e6f5;
+    --text-dim: #4a7a99;
+    --text-ghost: #1e3a52;
+    --font-mono: 'Share Tech Mono', monospace;
+    --font-display: 'Orbitron', monospace;
+    --font-body: 'Rajdhani', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ── SCANLINE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,229,255,0.015) 2px,
+      rgba(0,229,255,0.015) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── GRID CANVAS ── */
+  #grid-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4rem;
+    height: 64px;
+    background: rgba(2,4,8,0.9);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--glow-cyan);
+    letter-spacing: 0.2em;
+    text-shadow: 0 0 20px rgba(0,229,255,0.6);
+    text-decoration: none;
+  }
+
+  .nav-status {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+  }
+
+  .nav-status .ping {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .ping-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--glow-green);
+    box-shadow: 0 0 8px var(--glow-green);
+    animation: pulse 2s infinite;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s, text-shadow 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: var(--glow-cyan);
+    text-shadow: 0 0 12px rgba(0,229,255,0.7);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--glow-amber);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--glow-amber);
+    box-shadow: 0 0 8px var(--glow-amber);
+  }
+
+  h1.hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    max-width: 900px;
+    margin-bottom: 1.5rem;
+  }
+
+  h1.hero-headline span.accent {
+    color: var(--glow-cyan);
+    text-shadow: 0 0 40px rgba(0,229,255,0.5);
+  }
+
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 5rem;
+  }
+
+  /* ── PING PULSE ON CTA HOVER ── */
+  @keyframes ctaPing {
+    0% { transform: scale(1); opacity: 0.8; }
+    70% { transform: scale(2.2); opacity: 0; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    border: 1px solid var(--glow-cyan);
+    color: var(--glow-cyan);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: crosshair;
+    transition: all 0.25s;
+    position: relative;
+    overflow: visible;
+  }
+
+  .btn-primary .ping-ring {
+    position: absolute;
+    inset: -1px;
+    border: 1px solid var(--glow-cyan);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .btn-primary:hover .ping-ring {
+    animation: ctaPing 0.7s ease-out forwards;
+  }
+
+  .btn-primary .btn-fill {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--glow-cyan);
+    transform: translateX(-101%);
+    transition: transform 0.25s;
+    z-index: -1;
+  }
+
+  .btn-primary:hover {
+    color: var(--black);
+    box-shadow: 0 0 30px rgba(0,229,255,0.5), 0 0 60px rgba(0,229,255,0.15);
+  }
+
+  .btn-primary:hover .btn-fill { transform: translateX(0); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: crosshair;
+    transition: all 0.25s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--glow-amber);
+    color: var(--glow-amber);
+    box-shadow: 0 0 20px rgba(255,171,0,0.2);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .stat-val {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--glow-cyan);
+    text-shadow: 0 0 20px rgba(0,229,255,0.4);
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .hero-mission-block {
+    position: absolute;
+    right: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 320px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 2rem;
+  }
+
+  .mission-header {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--glow-green);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .mission-statement {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--text-primary);
+    border-left: 2px solid var(--glow-cyan);
+    padding-left: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .mission-meta {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    line-height: 2;
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), var(--glow-cyan), var(--border), transparent);
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--glow-amber);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  h2.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.05em;
+  }
+
+  h2.section-title span { color: var(--glow-cyan); }
+
+  .section-id {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-ghost);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── METHODOLOGY ── */
+  #methodology {
+    padding: 8rem 4rem;
+    background: var(--deep);
+  }
+
+  .invariants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 4rem;
+  }
+
+  .invariant-card {
+    background: var(--surface);
+    padding: 2rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .invariant-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--glow-cyan);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .invariant-card:hover { background: var(--panel); }
+  .invariant-card:hover::after { transform: scaleX(1); }
+
+  .inv-number {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--text-ghost);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .inv-name {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--glow-cyan);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .inv-principle {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--glow-amber);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .inv-desc {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  /* ── PROGRESSIVE DISCLOSURE ── */
+  .expand-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: none;
+    border: none;
+    border-top: 1px solid var(--border);
+    padding: 0.85rem 0 0;
+    margin-top: 1rem;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    cursor: crosshair;
+    text-align: left;
+    transition: color 0.2s;
+  }
+
+  .expand-toggle:hover { color: var(--glow-cyan); }
+
+  .expand-toggle .toggle-icon {
+    font-size: 0.7rem;
+    transition: transform 0.25s;
+    color: var(--glow-amber);
+  }
+
+  .expand-toggle.open .toggle-icon { transform: rotate(45deg); }
+
+  .expand-logs {
+    display: none;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: rgba(0,0,0,0.4);
+    border-left: 2px solid var(--glow-cyan);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    line-height: 2;
+    letter-spacing: 0.05em;
+  }
+
+  .expand-logs.open { display: block; animation: fadeUp 0.3s ease both; }
+
+  /* ── BENTO SERVICE BLOCKS ── */
+  #services {
+    padding: 8rem 4rem;
+    background: var(--black);
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .bento-block {
+    background: var(--surface);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .bento-block:hover { background: var(--panel); }
+
+  .bento-block::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s;
+  }
+
+  .bento-block.standard::before { background: var(--glow-cyan); }
+  .bento-block.rapid::before { background: var(--glow-amber); }
+  .bento-block.architecture::before { background: var(--glow-green); }
+
+  .bento-block:hover::before { transform: scaleX(1); }
+
+  /* Amber border glow on hover (the "Interactive Gate" from spec) */
+  .bento-block:hover {
+    box-shadow: inset 0 0 0 1px var(--glow-amber), 0 0 20px rgba(255,171,0,0.08);
+  }
+
+  .bento-type {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .bento-block.standard .bento-type { color: var(--glow-cyan); }
+  .bento-block.rapid .bento-type { color: var(--glow-amber); }
+  .bento-block.architecture .bento-type { color: var(--glow-green); }
+
+  .bento-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.05em;
+  }
+
+  .bento-desc {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  /* The rate is revealed on hover via CSS — always visible but glows on hover */
+  .bento-rate {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-ghost);
+    letter-spacing: 0.08em;
+    transition: color 0.25s, text-shadow 0.25s;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .bento-block:hover .bento-rate {
+    color: var(--glow-amber);
+    text-shadow: 0 0 16px rgba(255,171,0,0.5);
+  }
+
+  .bento-rate-label {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    color: var(--text-ghost);
+    letter-spacing: 0.15em;
+    display: block;
+    margin-bottom: 0.2rem;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+
+  .bento-block:hover .bento-rate-label { color: var(--text-dim); }
+
+  .bento-wide {
+    grid-column: span 3;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: 2rem 2.5rem;
+  }
+
+  .bento-wide .bento-wide-left { flex: 1; }
+  .bento-wide .bento-wide-right {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    line-height: 2;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .bento-grid { grid-template-columns: 1fr; }
+    .bento-wide { grid-column: span 1; flex-direction: column; align-items: flex-start; }
+    .bento-wide .bento-wide-right { text-align: left; }
+  }
+  /* ── PRICING ── */
+  #pricing {
+    padding: 8rem 4rem;
+    background: var(--black);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 4rem;
+  }
+
+  .pricing-card {
+    background: var(--surface);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    transition: background 0.25s;
+  }
+
+  .pricing-card.featured {
+    background: var(--panel);
+  }
+
+  .pricing-card.featured::before {
+    content: 'RECOMMENDED';
+    position: absolute;
+    top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--glow-cyan);
+    color: var(--black);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 0.25rem 1rem;
+  }
+
+  .tier-id {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+  }
+
+  .tier-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.1em;
+  }
+
+  .tier-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+  }
+
+  .price-val {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--glow-cyan);
+    text-shadow: 0 0 20px rgba(0,229,255,0.3);
+    line-height: 1;
+  }
+
+  .price-per {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+  }
+
+  .tier-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  .tier-features li {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .tier-features li::before {
+    content: '▸';
+    color: var(--glow-cyan);
+    font-size: 0.7rem;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+  }
+
+  .tier-cta {
+    display: block;
+    text-align: center;
+    padding: 0.85rem;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.25s;
+    cursor: crosshair;
+  }
+
+  .pricing-card.featured .tier-cta {
+    border-color: var(--glow-cyan);
+    color: var(--glow-cyan);
+  }
+
+  .tier-cta:hover {
+    background: var(--glow-amber);
+    border-color: var(--glow-amber);
+    color: var(--black);
+  }
+
+  /* ── INTAKE / CTA ── */
+  #intake {
+    padding: 8rem 4rem;
+    background: var(--deep);
+  }
+
+  .intake-grid {
+    display: grid;
+    grid-template-columns: 1fr 480px;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .intake-copy h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .intake-copy p {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .intake-principles {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .intake-principles li {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .intake-principles li span.tag {
+    color: var(--glow-cyan);
+    text-shadow: 0 0 8px rgba(0,229,255,0.5);
+  }
+
+  .intake-form-panel {
+    border: 1px solid var(--border);
+    background: var(--panel);
+  }
+
+  .form-header {
+    padding: 1.25rem 1.75rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .form-title {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--glow-green);
+    letter-spacing: 0.2em;
+  }
+
+  .form-id {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-ghost);
+  }
+
+  .form-body {
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .field-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--glow-amber);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .field-input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+
+  .field-input:focus {
+    border-color: var(--glow-cyan);
+    box-shadow: 0 0 12px rgba(0,229,255,0.15);
+  }
+
+  .field-input::placeholder { color: var(--text-ghost); }
+
+  select.field-input {
+    appearance: none;
+    cursor: crosshair;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2300e5ff'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+
+  select.field-input option { background: var(--panel); }
+
+  textarea.field-input {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .form-submit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.5rem;
+  }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 2rem;
+    background: var(--glow-cyan);
+    border: none;
+    color: var(--black);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: crosshair;
+    transition: all 0.25s;
+  }
+
+  .submit-btn:hover {
+    background: var(--glow-amber);
+    box-shadow: 0 0 30px rgba(255,171,0,0.4);
+  }
+
+  .submit-note {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    color: var(--text-ghost);
+    letter-spacing: 0.08em;
+    max-width: 140px;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    background: var(--black);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+  }
+
+  .footer-meta {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    color: var(--text-ghost);
+    letter-spacing: 0.1em;
+    text-align: right;
+    line-height: 2;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scanIn {
+    from { opacity: 0; clip-path: inset(0 100% 0 0); }
+    to { opacity: 1; clip-path: inset(0 0% 0 0); }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .animate-up { animation: fadeUp 0.7s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+  .delay-5 { animation-delay: 0.7s; }
+
+  .cursor-blink {
+    display: inline-block;
+    width: 8px;
+    height: 1em;
+    background: var(--glow-cyan);
+    vertical-align: text-bottom;
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .hero-mission-block { display: none; }
+    .intake-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .pricing-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-status { display: none; }
+    #hero, #methodology, #pricing, #intake { padding-left: 1.5rem; padding-right: 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- GRID BACKGROUND -->
+<canvas id="grid-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">TCG INC. ◈ INTEGRIT-E</a>
+  <div class="nav-status">
+    <div class="ping"><div class="ping-dot"></div> SYSTEMS NOMINAL</div>
+    <div>INSTANCE ZERO // ACTIVE</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#methodology">Methodology</a></li>
+    <li><a href="#pricing">Deploy</a></li>
+    <li><a href="#intake">Initiate</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════════ HERO -->
+<section id="hero">
+  <div class="hero-tag animate-up">TCG Inc. — Chief Resilience Officer // Eric</div>
+
+  <h1 class="hero-headline animate-up delay-1">
+    Deterministic<br>
+    Architecture<br>
+    <span class="accent">For Complex Systems<span class="cursor-blink"></span></span>
+  </h1>
+
+  <p class="hero-sub animate-up delay-2">
+    I build systems that create security for myself and strategic clarity for others. Complex problems in — clear, executable solutions out.
+  </p>
+
+  <div class="hero-actions animate-up delay-3">
+    <a href="#intake" class="btn-primary"><span class="ping-ring"></span><span class="btn-fill"></span>▶ INITIATE ENGAGEMENT</a>
+    <a href="#methodology" class="btn-secondary">◈ VIEW METHODOLOGY</a>
+  </div>
+
+  <div class="hero-stats animate-up delay-4">
+    <div class="stat">
+      <div class="stat-val">15+</div>
+      <div class="stat-label">Years Engineering</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">5</div>
+      <div class="stat-label">Invariant Architecture</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">6</div>
+      <div class="stat-label">Operational Layers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">∅</div>
+      <div class="stat-label">Scope Creep Tolerance</div>
+    </div>
+  </div>
+
+  <div class="hero-mission-block animate-up delay-5">
+    <div class="mission-header">
+      <div class="ping-dot"></div>
+      MISSION STATEMENT // VERIFIED
+    </div>
+    <div class="mission-statement">
+      "I build systems that create security for myself and strategic clarity for others."
+    </div>
+    <div class="mission-meta">
+      ENTITY: TANGO CHARLIE GOLF INC.<br>
+      FRAMEWORK: INTEGRIT-E v1.0<br>
+      STATUS: INSTANCE ZERO ACTIVE<br>
+      INVARIANTS: 5 / 5 LOCKED<br>
+      IP AUTHOR: SOLE — TCG INC.
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════ SERVICES / BENTO -->
+<section id="services">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">// MODULE_02 — SERVICE ACTUATORS</div>
+      <h2 class="section-title">ENGAGEMENT <span>BLOCKS</span></h2>
+    </div>
+    <div class="section-id">HOVER TO REVEAL CONTRACT RATE</div>
+  </div>
+
+  <div class="bento-grid">
+    <div class="bento-block standard">
+      <div class="bento-type">BLOCK_01 // STANDARD</div>
+      <div class="bento-name">Fractional Strategy Retainer</div>
+      <div class="bento-desc">Ongoing strategic operating layer for your business. Weekly synthesis, decision protocol governance, scope protection, and executive-level clarity. You get a systems architect without a full-time hire.</div>
+      <div class="bento-rate">
+        <span class="bento-rate-label">CONTRACT RATE</span>
+        $[RATE] / MONTH
+      </div>
+    </div>
+    <div class="bento-block rapid">
+      <div class="bento-type">BLOCK_02 // RAPID</div>
+      <div class="bento-name">Deliverable Director Sprint</div>
+      <div class="bento-desc">Time-boxed, scoped-first engagement. One clear output — an architecture brief, system audit, technical spec, or integration map. Four-question filter applied before kickoff. No drift, no overruns.</div>
+      <div class="bento-rate">
+        <span class="bento-rate-label">CONTRACT RATE</span>
+        $[RATE] / SPRINT
+      </div>
+    </div>
+    <div class="bento-block architecture">
+      <div class="bento-type">BLOCK_03 // ARCHITECTURE</div>
+      <div class="bento-name">Integrit-E Node Deployment</div>
+      <div class="bento-desc">Full implementation of the Integrit-E framework inside your operations. IF-THEN rule engine, tool stack integration, audit log activation, and fail-safe configuration. Systems-first, not software-first.</div>
+      <div class="bento-rate">
+        <span class="bento-rate-label">CONTRACT RATE</span>
+        $[RATE] / ENGAGEMENT
+      </div>
+    </div>
+    <div class="bento-block bento-wide" style="background:var(--panel);">
+      <div class="bento-wide-left">
+        <div class="bento-type standard" style="color:var(--glow-amber);margin-bottom:0.5rem;">SCOPE PROTECTION — NON-NEGOTIABLE</div>
+        <div class="bento-name" style="font-size:1rem;">All engagements are gated. Scope is defined before service begins.</div>
+      </div>
+      <div class="bento-wide-right">
+        INVARIANT: SCOPE BEFORE SERVICE<br>
+        GATE: FOUR-QUESTION FILTER APPLIED<br>
+        OVERRIDE: MANUAL — LOGGED — ATTRIBUTED<br>
+        <a href="#intake" style="color:var(--glow-cyan);text-decoration:none;letter-spacing:0.1em;">▶ INITIATE DIAGNOSTIC →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════ METHODOLOGY -->
+<section id="methodology">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">// MODULE_02 — FRAMEWORK ARCHITECTURE</div>
+      <h2 class="section-title">THE <span>INTEGRIT-E</span> METHODOLOGY</h2>
+    </div>
+    <div class="section-id">BRIEF v1.0 // SOLE IP — TCG INC.</div>
+  </div>
+
+  <!-- Five Invariants -->
+  <div class="invariants-grid">
+    <div class="invariant-card">
+      <div class="inv-number">01</div>
+      <div class="inv-name">Deterministic Gates</div>
+      <div class="inv-principle">IF–THEN. Always.</div>
+      <div class="inv-desc">Every decision point is a binary gate. No ambiguity, no conditional drift.</div>
+      <button class="expand-toggle" onclick="toggleLog(this)">
+        <span>[ EXPAND LOGS ]</span><span class="toggle-icon">+</span>
+      </button>
+      <div class="expand-logs">
+        RULE: IF contract_signed = FALSE → THEN block project_creation<br>
+        RULE: IF invoice_sent = FALSE → THEN block milestone_release<br>
+        RULE: IF scope_change_requested = TRUE → THEN trigger change_order_protocol<br>
+        INVARIANT: Rules are written before the situation arises — never improvised.
+      </div>
+    </div>
+    <div class="invariant-card">
+      <div class="inv-number">02</div>
+      <div class="inv-name">Fail-Safe Default</div>
+      <div class="inv-principle">When uncertain, pause and alert.</div>
+      <div class="inv-desc">If a sensor fails or a rule cannot be evaluated, the system defaults to stopped.</div>
+      <button class="expand-toggle" onclick="toggleLog(this)">
+        <span>[ EXPAND LOGS ]</span><span class="toggle-icon">+</span>
+      </button>
+      <div class="expand-logs">
+        DEFAULT STATE: PAUSED<br>
+        ON sensor_failure → EMIT alert → AWAIT manual_override<br>
+        ON rule_undefined → REFUSE to execute → LOG ambiguity<br>
+        INVARIANT: Safety is the ground state. It is not a feature added later.
+      </div>
+    </div>
+    <div class="invariant-card">
+      <div class="inv-number">03</div>
+      <div class="inv-name">Truth Verification</div>
+      <div class="inv-principle">Verify before you act.</div>
+      <div class="inv-desc">Every input is treated as potentially corrupted until verified. The log is truth.</div>
+      <button class="expand-toggle" onclick="toggleLog(this)">
+        <span>[ EXPAND LOGS ]</span><span class="toggle-icon">+</span>
+      </button>
+      <div class="expand-logs">
+        AUDIT LOG: cryptographically signed, append-only<br>
+        INPUT TRUST LEVEL: UNTRUSTED until hash_verified = TRUE<br>
+        SOURCE OF TRUTH: the log — not memory, not assumption<br>
+        INVARIANT: No action is taken on unverified input.
+      </div>
+    </div>
+    <div class="invariant-card">
+      <div class="inv-number">04</div>
+      <div class="inv-name">Organic Integration</div>
+      <div class="inv-principle">Sell what the market is ready to buy.</div>
+      <div class="inv-desc">Systems grow from the inside out. Each layer is earned, not presumed.</div>
+      <button class="expand-toggle" onclick="toggleLog(this)">
+        <span>[ EXPAND LOGS ]</span><span class="toggle-icon">+</span>
+      </button>
+      <div class="expand-logs">
+        CURRENT LAYER: SaaS node — software rules, cloud-hosted<br>
+        NEXT LAYER: local repository — unlocked on SaaS traction proof<br>
+        CONSTRAINT: No over-engineering for future states<br>
+        INVARIANT: The framework fits the business — not the reverse.
+      </div>
+    </div>
+    <div class="invariant-card">
+      <div class="inv-number">05</div>
+      <div class="inv-name">Singular Integrity</div>
+      <div class="inv-principle">One system. One source of truth.</div>
+      <div class="inv-desc">No parallel governance. No contradictory rulesets. One invariant spine.</div>
+      <button class="expand-toggle" onclick="toggleLog(this)">
+        <span>[ EXPAND LOGS ]</span><span class="toggle-icon">+</span>
+      </button>
+      <div class="expand-logs">
+        GOVERNANCE: singular — no competing rulesets<br>
+        IP AUTHORITY: TCG Inc. sole author — board-governance-independent<br>
+        OVERRIDE: manual only, logged, attributed<br>
+        INVARIANT: Integrity is structural. Not aspirational.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════ PRICING -->
+<section id="pricing">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">// MODULE_03 — DEPLOYMENT OPTIONS</div>
+      <h2 class="section-title">INTEGRIT-E <span>SAAS</span> TIERS</h2>
+    </div>
+    <div class="section-id">GO-TO-MARKET v1 // PHASE 1 ACTIVE</div>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="tier-id">TIER_01 // SOLO NODE</div>
+      <div class="tier-name">SOLO</div>
+      <div class="tier-price">
+        <div class="price-val">$50</div>
+        <div class="price-per">/ month</div>
+      </div>
+      <ul class="tier-features">
+        <li>Up to 3 active projects</li>
+        <li>Basic IF-THEN rule engine</li>
+        <li>Stripe + Calendly integration</li>
+        <li>Software-signed audit log</li>
+        <li>Fail-safe default on sensor failure</li>
+      </ul>
+      <a href="#intake" class="tier-cta">▶ DEPLOY SOLO NODE</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="tier-id">TIER_02 // TEAM NODE</div>
+      <div class="tier-name">TEAM</div>
+      <div class="tier-price">
+        <div class="price-val">$200</div>
+        <div class="price-per">/ month</div>
+      </div>
+      <ul class="tier-features">
+        <li>Up to 15 active projects</li>
+        <li>Advanced rule engine with team roles</li>
+        <li>Stripe, DocuSign, Trello, Google Cal</li>
+        <li>Automated actuation (invoice, block, alert)</li>
+        <li>Priority intake response &lt; 24h</li>
+        <li>Scope protection gates included</li>
+      </ul>
+      <a href="#intake" class="tier-cta">▶ DEPLOY TEAM NODE</a>
+    </div>
+    <div class="pricing-card">
+      <div class="tier-id">TIER_03 // ENTERPRISE NODE</div>
+      <div class="tier-name">ENTERPRISE</div>
+      <div class="tier-price">
+        <div class="price-val">$1K</div>
+        <div class="price-per">/ month</div>
+      </div>
+      <ul class="tier-features">
+        <li>Unlimited projects + custom rule engine</li>
+        <li>SLA-backed uptime guarantee</li>
+        <li>Self-hosted deployment option</li>
+        <li>Tamper-proof local repository (roadmap)</li>
+        <li>Annual compliance audit report</li>
+        <li>Direct access to TCG systems architect</li>
+      </ul>
+      <a href="#intake" class="tier-cta">▶ REQUEST ENTERPRISE BRIEF</a>
+    </div>
+  </div>
+
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════ INTAKE -->
+<section id="intake">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">// MODULE_04 — ENGAGEMENT INITIATION</div>
+      <h2 class="section-title">INITIATE <span>PROTOCOL</span></h2>
+    </div>
+    <div class="section-id">SCANNING PROJECT SPECS...</div>
+  </div>
+
+  <div class="intake-grid">
+    <div class="intake-copy">
+      <h3>Before the first meeting,<br>we define the gate.</h3>
+      <p>
+        Every engagement begins with a diagnostic scan — not a sales call. Scope is established before service begins. This is a non-negotiable architectural requirement of the Integrit-E framework.
+      </p>
+      <p>
+        Submit your project specs below. If the engagement clears the four-question filter, you'll receive a tailored brief within 48 hours. If it doesn't, you'll know exactly why — and what to do next.
+      </p>
+      <ul class="intake-principles">
+        <li><span class="tag">[INV_01]</span> Scope defined before engagement begins</li>
+        <li><span class="tag">[INV_02]</span> No partial commitments — full gate or no gate</li>
+        <li><span class="tag">[INV_03]</span> Rates are deterministic data points, not negotiation theater</li>
+        <li><span class="tag">[INV_04]</span> Timeline anchored to proof stack sequence</li>
+        <li><span class="tag">[INV_05]</span> Singular engagement lead — Eric, directly</li>
+      </ul>
+    </div>
+
+    <div class="intake-form-panel">
+      <div class="form-header">
+        <div class="form-title">// INTAKE DIAGNOSTIC</div>
+        <div class="form-id">FORM-TCG-INIT-01</div>
+      </div>
+      <div class="form-body">
+        <div class="field-group">
+          <label class="field-label">ENTITY / ORGANIZATION</label>
+          <input type="text" class="field-input" placeholder="Company or individual name">
+        </div>
+        <div class="field-group">
+          <label class="field-label">CONTACT EMAIL</label>
+          <input type="email" class="field-input" placeholder="ops@yourcompany.com">
+        </div>
+        <div class="field-group">
+          <label class="field-label">THREAT LEVEL / URGENCY</label>
+          <select class="field-input">
+            <option value="" disabled selected>SELECT THREAT LEVEL...</option>
+            <option>LOW — Exploratory / 60+ days</option>
+            <option>MEDIUM — Active problem / 30–60 days</option>
+            <option>HIGH — Critical / Under 30 days</option>
+            <option>CRITICAL — System failure in progress</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">ENGAGEMENT TYPE</label>
+          <select class="field-input">
+            <option value="" disabled selected>SELECT ENGAGEMENT TYPE...</option>
+            <option>Fractional Strategy Retainer</option>
+            <option>Integrit-E SaaS — Solo Node</option>
+            <option>Integrit-E SaaS — Team Node</option>
+            <option>Integrit-E SaaS — Enterprise</option>
+            <option>Technical Audit Sprint</option>
+            <option>Architecture Consultation</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">PROJECT BRIEF</label>
+          <textarea class="field-input" placeholder="Describe your operational problem. Be specific. What is breaking, why does it matter, and what have you already tried?"></textarea>
+        </div>
+        <div class="form-submit">
+          <button class="submit-btn" onclick="handleSubmit(this)">
+            ▶ TRANSMIT SPECS
+          </button>
+          <div class="submit-note">RESPONSE WITHIN 48H. SCOPE REVIEW INCLUDED.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">TCG INC. ◈ TANGO CHARLIE GOLF ◈ INTEGRIT-E v1.0</div>
+  <div class="footer-meta">
+    © 2025 TANGO CHARLIE GOLF INC. ALL RIGHTS RESERVED.<br>
+    INTEGRIT-E IS SOLE IP OF TCG INC. — BOARD-INDEPENDENT AUTHORSHIP.<br>
+    CHIEF RESILIENCE OFFICER: ERIC // INSTANCE ZERO ACTIVE
+  </div>
+</footer>
+
+<script>
+// ── PROGRESSIVE DISCLOSURE ──
+function toggleLog(btn) {
+  btn.classList.toggle('open');
+  const logs = btn.nextElementSibling;
+  logs.classList.toggle('open');
+  btn.querySelector('span:first-child').textContent =
+    logs.classList.contains('open') ? '[ COLLAPSE LOGS ]' : '[ EXPAND LOGS ]';
+}
+
+// ── GRID CANVAS ──
+const canvas = document.getElementById('grid-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, cols, rows;
+const CELL = 48;
+const nodes = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = document.body.scrollHeight;
+  cols = Math.ceil(W / CELL);
+  rows = Math.ceil(H / CELL);
+  buildNodes();
+}
+
+function buildNodes() {
+  nodes.length = 0;
+  for (let i = 0; i < cols; i++) {
+    for (let j = 0; j < rows; j++) {
+      if (Math.random() < 0.04) {
+        nodes.push({ x: i * CELL, y: j * CELL, alpha: Math.random(), speed: 0.005 + Math.random() * 0.015 });
+      }
+    }
+  }
+}
+
+function drawGrid() {
+  ctx.clearRect(0, 0, W, H);
+  // Grid lines
+  ctx.strokeStyle = 'rgba(0,229,255,0.04)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += CELL) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y <= H; y += CELL) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  // Glowing nodes
+  nodes.forEach(n => {
+    n.alpha += n.speed;
+    if (n.alpha > 1 || n.alpha < 0) n.speed *= -1;
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, 2, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0,229,255,${n.alpha * 0.5})`;
+    ctx.fill();
+    // Glow
+    const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 12);
+    grad.addColorStop(0, `rgba(0,229,255,${n.alpha * 0.15})`);
+    grad.addColorStop(1, 'transparent');
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, 12, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+  });
+}
+
+function loop() { drawGrid(); requestAnimationFrame(loop); }
+
+window.addEventListener('resize', () => { resize(); });
+resize();
+loop();
+
+// ── MOUSE PARALLAX on hero ──
+document.addEventListener('mousemove', e => {
+  const hero = document.getElementById('hero');
+  const bx = hero.getBoundingClientRect();
+  const rx = (e.clientX - bx.left) / bx.width - 0.5;
+  const ry = (e.clientY - bx.top) / bx.height - 0.5;
+  const block = document.querySelector('.hero-mission-block');
+  if (block) block.style.transform = `translateY(calc(-50% + ${ry * 12}px)) translateX(${rx * 8}px)`;
+});
+
+// ── TYPING effect on hero headline ──
+(function() {
+  const el = document.querySelector('h1.hero-headline .accent');
+  if (!el) return;
+  const full = el.textContent;
+  el.innerHTML = '<span class="cursor-blink"></span>';
+  let i = 0;
+  const cursor = el.querySelector('.cursor-blink');
+  const iv = setInterval(() => {
+    if (i >= full.length - 1) { clearInterval(iv); return; }
+    el.insertBefore(document.createTextNode(full[i++]), cursor);
+  }, 60);
+})();
+
+// ── FORM SUBMIT ──
+function handleSubmit(btn) {
+  btn.textContent = '✓ TRANSMITTED';
+  btn.style.background = 'var(--glow-green)';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerHTML = '▶ TRANSMIT SPECS';
+    btn.style.background = 'var(--glow-cyan)';
+    btn.disabled = false;
+  }, 4000);
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.invariant-card, .proof-row, .pricing-card, .gtm-row').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
